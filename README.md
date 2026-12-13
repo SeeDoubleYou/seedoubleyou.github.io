@@ -10,6 +10,12 @@ The front page is a full-screen swarm of glowing ledworks.
 - **The swarm itself** is the prebuilt, minified file
   `public/ledwork/ledwork-swarm.min.js`. To update it, rebuild it in the
   ledworkviz project and copy the new file over this one.
+- **Projects:** the "projects" button opens a window listing the entries in
+  `src/projects.ts` (images in `public/projects/`). `/kidster/` is served by
+  the separate kidster repository, not by this build.
+- **ledwork page:** `ledwork/index.html` and `ledwork/ledwork.css`, images in
+  `public/ledwork/img/`, copied from the old ledwork.org. Every extra page
+  must be listed under `build.rollupOptions.input` in `vite.config.ts`.
 - **Deploy:** push to `master` and the GitHub Action in
   `.github/workflows/deploy.yml` builds the site and publishes it to GitHub
   Pages. No build output is committed.

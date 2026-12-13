@@ -10,6 +10,9 @@ The front page is a full-screen swarm of glowing ledworks.
 - **The swarm itself** is the prebuilt, minified file
   `public/ledwork/ledwork-swarm.min.js`. To update it, rebuild it in the
   ledworkviz project and copy the new file over this one.
-- **Build:** `npm install`, then `npm run build`. Vite writes the site to `docs/`,
-  which GitHub Pages serves. Commit `docs/` after building.
+- **Deploy:** push to `master` and the GitHub Action in
+  `.github/workflows/deploy.yml` builds the site and publishes it to GitHub
+  Pages. No build output is committed.
+- **Build locally:** `npm install`, then `npm run build`. Vite writes the site
+  to `dist/` (ignored by git); `npm run preview` serves it.
 - **Develop:** `npm run dev`.

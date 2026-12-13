@@ -1,0 +1,290 @@
+/* The ledwork page: a copy of the old ledwork.org (2014), restyled lightly. */
+
+:root {
+  --bg: #f0f0f0;
+  --text: #232323;
+  --muted: #6b6b6b;
+  --accent: #1a1a1a;
+  font-family: 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Header: full-width photo with the logo on top. */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(62vh, 560px);
+  padding: 60px 20px;
+  box-sizing: border-box;
+  background: #111 url('/ledwork/img/hero.jpg') center / cover no-repeat;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35));
+}
+
+.hero h1 {
+  position: relative;
+  margin: 0;
+  line-height: 0;
+}
+
+.hero h1 img {
+  width: min(450px, 80vw);
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.35));
+}
+
+.back {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 1;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.back:hover {
+  color: #fff;
+}
+
+/* Section navigation, sticks to the top while scrolling. */
+.mainnav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.mainnav ul {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 7vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mainnav a {
+  display: block;
+  padding: 18px 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.mainnav a:hover {
+  border-bottom-color: currentColor;
+}
+
+/* Content blocks. */
+.inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  scroll-margin-top: 56px;
+}
+
+h2 {
+  margin: 0 0 36px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.about-photo {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.about-text {
+  font-size: 19px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.about-text p {
+  margin: 0 0 0.9em;
+}
+
+/* Full-width photo strips between sections. */
+.photobar {
+  min-height: 70vh;
+  background-color: #111;
+  background-position: center;
+  background-size: cover;
+}
+
+.video-bar {
+  display: grid;
+  place-items: center;
+  padding: 8vh 20px;
+  box-sizing: border-box;
+}
+
+.video {
+  position: relative;
+  width: min(80%, 1000px);
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Picture albums and team: grids of square photos with a caption. */
+.albums,
+.team {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.albums {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.team {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.albums li,
+.team li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.albums img,
+.team img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.albums span {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.team img {
+  border-radius: 50%;
+}
+
+.team .name {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.team .role {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.thanks {
+  max-width: 680px;
+  margin: 56px auto 0;
+  line-height: 1.7;
+  color: #444;
+}
+
+footer {
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 14px;
+  background: #1a1a1a;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-text {
+    font-size: 17px;
+  }
+
+  .albums {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .photobar {
+    min-height: 40vh;
+  }
+
+  .video {
+    width: 100%;
+  }
+
+  .inner {
+    padding: 52px 20px;
+  }
+}

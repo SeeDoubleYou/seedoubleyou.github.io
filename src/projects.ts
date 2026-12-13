@@ -1,0 +1,39 @@
+// Projects shown in the "projects" window on the front page.
+// Add a project by adding an entry; images live in public/projects/.
+
+export interface Project {
+  name: string;
+  tagline: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string; // CSS object-position for the visual, default centre
+  link: string;
+  linkLabel: string;
+}
+
+const projects: Project[] = [
+  {
+    name: 'ledwork',
+    tagline: 'Interactive lightforms',
+    intro:
+      'Tangible, autonomous lights that respond to touch and movement. Connected together they form a swarm of light in which new patterns keep emerging. Shown at SaloneSatellite in Milan in 2014. The swarm on this page is a tribute to it.',
+    image: '/projects/ledwork.jpg',
+    imageAlt: 'A cluster of glowing ledwork lights',
+    link: '/ledwork/',
+    linkLabel: 'Visit ledwork',
+  },
+  {
+    name: 'Kidster',
+    tagline: 'Music quiz for kids',
+    intro:
+      'A music quiz with 50 Dutch children\'s songs, for kids from 3 to 10 and their grown-ups. Guess the song and do the challenge of your colour. Play with printed cards or straight from your phone; all you need is Spotify.',
+    image: '/projects/kidster.jpg',
+    imageAlt: 'The Kidster start screen',
+    imagePosition: 'top',
+    link: '/kidster/',
+    linkLabel: 'Play Kidster',
+  },
+];
+
+export default projects;

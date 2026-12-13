@@ -178,8 +178,7 @@ h2 {
   border: 0;
 }
 
-/* Picture albums and team: grids of square photos with a caption. */
-.albums,
+/* Team: a grid of round photos with a caption. */
 .team {
   display: grid;
   gap: 28px;
@@ -188,15 +187,11 @@ h2 {
   list-style: none;
 }
 
-.albums {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 
 .team {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.albums li,
 .team li {
   display: flex;
   flex-direction: column;
@@ -204,7 +199,6 @@ h2 {
   text-align: center;
 }
 
-.albums img,
 .team img {
   width: 100%;
   aspect-ratio: 1;
@@ -212,10 +206,6 @@ h2 {
   background: #ddd;
 }
 
-.albums span {
-  margin-top: 12px;
-  font-weight: 600;
-}
 
 .team img {
   border-radius: 50%;
@@ -265,11 +255,6 @@ footer a:hover {
     font-size: 17px;
   }
 
-  .albums {
-    grid-template-columns: 1fr;
-    max-width: 320px;
-    margin: 0 auto;
-  }
 
   .team {
     grid-template-columns: repeat(2, minmax(0, 1fr));

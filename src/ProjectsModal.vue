@@ -47,6 +47,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
               <h3>{{ p.name }}</h3>
               <p class="tagline">{{ p.tagline }}</p>
               <p class="intro">{{ p.intro }}</p>
+              <p class="role"><span>My role</span> {{ p.role }}</p>
               <a :href="p.link" class="go">{{ p.linkLabel }} <span aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -182,6 +183,21 @@ h3 {
   margin: 0 0 14px;
   font-size: 15px;
   line-height: 1.55;
+}
+
+.role {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.role span {
+  margin-right: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .go {

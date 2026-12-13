@@ -4,6 +4,7 @@
 export interface Project {
   name: string;
   tagline: string;
+  role: string; // what I did on the project
   intro: string;
   image: string;
   imageAlt: string;
@@ -16,6 +17,7 @@ const projects: Project[] = [
   {
     name: 'ledwork',
     tagline: 'Interactive lightforms',
+    role: 'Co-creator, one of four. I did the software design and engineering.',
     intro:
       'Tangible, autonomous lights that respond to touch and movement. Connected together they form a swarm of light in which new patterns keep emerging. Shown at SaloneSatellite in Milan in 2014. The swarm on this page is a tribute to it.',
     image: '/projects/ledwork.jpg',
@@ -26,6 +28,7 @@ const projects: Project[] = [
   {
     name: 'Kidster',
     tagline: 'Music quiz for kids',
+    role: 'My own project: idea, design and development.',
     intro:
       'A music quiz with 50 Dutch children\'s songs, for kids from 3 to 10 and their grown-ups. Guess the song and do the challenge of your colour. Play with printed cards or straight from your phone; all you need is Spotify.',
     image: '/projects/kidster.jpg',

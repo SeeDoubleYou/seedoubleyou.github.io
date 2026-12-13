@@ -6,7 +6,7 @@
 // to be public. To change where messages go, create a new key at
 // https://web3forms.com and paste it here.
 
-export const web3formsAccessKey: string = '';
+export const web3formsAccessKey: string = '34a39ae8-ced0-42e1-82e1-97b82c92ed3c';
 
 // hCaptcha site key that Web3Forms provides for free use (no hCaptcha
 // account needed). Turn on hCaptcha for the form in the Web3Forms dashboard

@@ -54,20 +54,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
               <div class="switch" role="radiogroup" aria-label="Show">
                 <span class="knob" :class="mode" aria-hidden="true"></span>
                 <button type="button" role="radio" :aria-checked="mode === 'work'" @click="mode = 'work'">
-                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                    <path d="M8.5 3.5h7l-2 3.2h-3z" />
-                    <path d="M10.5 6.7 8.6 17.2 12 21l3.4-3.8-1.9-10.5" />
-                    <path d="M10 10.5l4.2-1.4M9.5 14l5-1.6" class="stripe" />
-                  </svg>
+                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.3 2.5h5.4l-1.1 3.6h-3.2z" /><path d="M10.4 7.1h3.2l2.1 10.2L12 21.6l-3.7-4.3z" /></svg>
                   work
                 </button>
                 <button type="button" role="radio" :aria-checked="mode === 'life'" @click="mode = 'life'">
-                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                    <path d="M14.6 9.4 19.6 4.4M18.2 2.9l2.9 2.9" />
-                    <path d="M14.6 9.4c-1.4-1.4-3.6-1.1-4.5.4-.4.7-1 1-1.8 1-2.6 0-4.6 2.4-4.1 5 .3 2 2 3.6 4 4 2.6.5 5-1.5 5-4.1 0-.8.3-1.4 1-1.8 1.5-.9 1.8-3.1.4-4.5z" />
-                    <circle cx="9.6" cy="14.4" r="1.6" />
-                    <path d="M7.2 17.1l1.4-1.4" />
-                  </svg>
+                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><mask id="gtr-hole"><rect width="24" height="24" fill="#fff" /><circle cx="12" cy="15.4" r="1.5" fill="#000" /><rect x="10.2" y="19" width="3.6" height=".9" rx=".4" fill="#000" /></mask><g transform="rotate(40 12 12)" mask="url(#gtr-hole)"><rect x="10.6" y="0.6" width="2.8" height="3.6" rx=".8" /><rect x="11.35" y="3.8" width="1.3" height="8" /><circle cx="12" cy="13.6" r="3.5" /><circle cx="12" cy="18.6" r="4.4" /></g></svg>
                   life
                 </button>
               </div>
@@ -252,6 +243,7 @@ h2 {
 .switch {
   position: relative;
   display: inline-flex;
+  overflow: hidden;
   padding: 4px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
@@ -276,6 +268,7 @@ h2 {
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: color 0.3s ease;
 }
 
@@ -288,12 +281,8 @@ h2 {
 }
 
 .switch .icon {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transform-origin: 50% 30%;
+  fill: currentColor;
+  transform-origin: 50% 50%;
 }
 
 .switch button[aria-checked='true'] .icon {
@@ -324,7 +313,7 @@ h2 {
   border-radius: 999px;
   background: var(--acc);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1), background 0.4s ease;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s ease;
 }
 
 .knob.life {

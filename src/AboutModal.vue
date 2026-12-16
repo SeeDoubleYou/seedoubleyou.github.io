@@ -56,9 +56,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
               <div class="switch" role="radiogroup" aria-label="Show">
                 <span class="knob" :class="mode" aria-hidden="true"></span>
                 <button type="button" role="radio" :aria-checked="mode === 'work'" @click="mode = 'work'">
+                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M8.5 3.5h7l-2 3.2h-3z" />
+                    <path d="M10.5 6.7 8.6 17.2 12 21l3.4-3.8-1.9-10.5" />
+                    <path d="M10 10.5l4.2-1.4M9.5 14l5-1.6" class="stripe" />
+                  </svg>
                   work
                 </button>
                 <button type="button" role="radio" :aria-checked="mode === 'life'" @click="mode = 'life'">
+                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M14.6 9.4 19.6 4.4M18.2 2.9l2.9 2.9" />
+                    <path d="M14.6 9.4c-1.4-1.4-3.6-1.1-4.5.4-.4.7-1 1-1.8 1-2.6 0-4.6 2.4-4.1 5 .3 2 2 3.6 4 4 2.6.5 5-1.5 5-4.1 0-.8.3-1.4 1-1.8 1.5-.9 1.8-3.1.4-4.5z" />
+                    <circle cx="9.6" cy="14.4" r="1.6" />
+                    <path d="M7.2 17.1l1.4-1.4" />
+                  </svg>
                   life
                 </button>
               </div>
@@ -244,7 +255,11 @@ h2 {
 .switch button {
   position: relative;
   z-index: 1;
-  width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 92px;
   padding: 6px 0;
   border: 0;
   border-radius: 999px;
@@ -261,6 +276,31 @@ h2 {
   color: #fff;
 }
 
+.switch .icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 30%;
+}
+
+.switch button[aria-checked='true'] .icon {
+  animation: wiggle 0.6s ease;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg) scale(1.1); }
+  60% { transform: rotate(9deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch button[aria-checked='true'] .icon {
+    animation: none;
+  }
+}
+
 .switch button:focus-visible {
   outline: 1px solid rgba(255, 255, 255, 0.6);
 }
@@ -270,14 +310,14 @@ h2 {
   top: 3px;
   bottom: 3px;
   left: 3px;
-  width: 72px;
+  width: 92px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 .knob.life {
-  transform: translateX(72px);
+  transform: translateX(92px);
 }
 
 .hobbies {

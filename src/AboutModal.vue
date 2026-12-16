@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onBeforeUnmount } from 'vue';
 import about from './about';
+import AboutAvatar from './AboutAvatar.vue';
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 
 const closeButton = ref<HTMLButtonElement>();
+const mode = ref<'work' | 'life'>('work');
 
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape') emit('close');
@@ -40,48 +42,84 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
         </header>
 
         <section class="intro">
-          <h3>{{ about.name }}</h3>
-          <p class="headline">{{ about.headline }}</p>
-          <p v-for="(para, i) in about.intro" :key="i">{{ para }}</p>
-        </section>
-
-        <section v-if="about.experience.length" class="block">
-          <h4>Experience</h4>
-          <ol class="timeline">
-            <li v-for="job in about.experience" :key="job.company + job.period">
-              <div class="when">{{ job.period }}</div>
-              <div class="what">
-                <div class="title">{{ job.role }}</div>
-                <div class="where">{{ job.company }}</div>
-                <p v-if="job.summary">{{ job.summary }}</p>
+          <div class="who">
+            <div class="avatar-box"><AboutAvatar :mode="mode" /></div>
+            <div class="who-text">
+              <h3>{{ about.name }}</h3>
+              <p class="headline">{{ mode === 'work' ? about.headline : about.life.headline }}</p>
+              <div class="switch" role="radiogroup" aria-label="Show">
+                <span class="knob" :class="mode" aria-hidden="true"></span>
+                <button type="button" role="radio" :aria-checked="mode === 'work'" @click="mode = 'work'">
+                  <span aria-hidden="true">👔</span> work
+                </button>
+                <button type="button" role="radio" :aria-checked="mode === 'life'" @click="mode = 'life'">
+                  <span aria-hidden="true">🎸</span> life
+                </button>
               </div>
-            </li>
-          </ol>
+            </div>
+          </div>
         </section>
 
-        <section v-if="about.education.length" class="block">
-          <h4>Education</h4>
-          <ol class="timeline">
-            <li v-for="s in about.education" :key="s.school + s.period">
-              <div class="when">{{ s.period }}</div>
-              <div class="what">
-                <div class="title">{{ s.degree }}</div>
-                <div class="where">{{ s.school }}</div>
-              </div>
-            </li>
-          </ol>
-        </section>
+        <Transition name="swap" mode="out-in">
+          <div v-if="mode === 'work'" key="work">
+            <section class="text">
+              <p v-for="(para, i) in about.intro" :key="i">{{ para }}</p>
+            </section>
 
-        <section v-if="about.skills.length" class="block">
-          <h4>Skills</h4>
-          <ul class="skills">
-            <li v-for="skill in about.skills" :key="skill">{{ skill }}</li>
-          </ul>
-        </section>
+            <section v-if="about.experience.length" class="block">
+              <h4>Experience</h4>
+              <ol class="timeline">
+                <li v-for="job in about.experience" :key="job.company + job.period">
+                  <div class="when">{{ job.period }}</div>
+                  <div class="what">
+                    <div class="title">{{ job.role }}</div>
+                    <div class="where">{{ job.company }}</div>
+                    <p v-if="job.summary">{{ job.summary }}</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
 
-        <a class="go" href="https://www.linkedin.com/in/cees-willem-hofstede" target="_blank" rel="noopener">
-          Full profile on LinkedIn <span aria-hidden="true">→</span>
-        </a>
+            <section v-if="about.education.length" class="block">
+              <h4>Education</h4>
+              <ol class="timeline">
+                <li v-for="s in about.education" :key="s.school + s.period">
+                  <div class="when">{{ s.period }}</div>
+                  <div class="what">
+                    <div class="title">{{ s.degree }}</div>
+                    <div class="where">{{ s.school }}</div>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section v-if="about.skills.length" class="block">
+              <h4>Skills</h4>
+              <ul class="skills">
+                <li v-for="skill in about.skills" :key="skill">{{ skill }}</li>
+              </ul>
+            </section>
+
+            <a class="go" href="https://www.linkedin.com/in/cees-willem-hofstede" target="_blank" rel="noopener">
+              Full profile on LinkedIn <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div v-else key="life">
+            <section class="text">
+              <p>{{ about.life.intro }}</p>
+            </section>
+            <ul class="hobbies">
+              <li v-for="h in about.life.hobbies" :key="h.title">
+                <span class="icon" aria-hidden="true">{{ h.icon }}</span>
+                <div>
+                  <div class="title">{{ h.title }}</div>
+                  <p>{{ h.text }}</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </Transition>
       </div>
     </div>
   </Transition>
@@ -160,16 +198,124 @@ h2 {
 }
 
 .headline {
-  margin: 2px 0 14px;
+  margin: 2px 0 12px;
   font-size: 13px;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.5);
 }
 
-.intro p:not(.headline) {
+.text p {
   margin: 0 0 12px;
   font-size: 15px;
   line-height: 1.6;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.avatar-box {
+  flex: none;
+  width: 104px;
+}
+
+.who-text {
+  min-width: 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.switch button {
+  position: relative;
+  z-index: 1;
+  width: 84px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.switch button[aria-checked='true'] {
+  color: #fff;
+}
+
+.switch button:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 84px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.knob.life {
+  transform: translateX(84px);
+}
+
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hobbies li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hobbies .icon {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.hobbies p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.swap-enter-active,
+.swap-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.swap-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.swap-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 .block {
@@ -270,6 +416,18 @@ h4 {
   .timeline li {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .hobbies {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar-box {
+    width: 84px;
+  }
+
+  .who {
+    gap: 14px;
   }
 }
 

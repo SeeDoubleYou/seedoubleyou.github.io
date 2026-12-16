@@ -14,6 +14,12 @@ export interface Study {
   period: string;
 }
 
+export interface Hobby {
+  icon: string; // an emoji
+  title: string;
+  text: string;
+}
+
 export interface About {
   name: string;
   headline: string;
@@ -21,6 +27,12 @@ export interface About {
   experience: Job[];
   education: Study[];
   skills: string[];
+  // The "life" side of the switch.
+  life: {
+    headline: string;
+    intro: string;
+    hobbies: Hobby[];
+  };
 }
 
 // From CW's LinkedIn profile (December 2026).
@@ -93,6 +105,20 @@ const about: About = {
     'Group Dynamics',
     'Professional Scrum Master I',
   ],
+  // In CW's own words, from the project chat (December 2026).
+  life: {
+    headline: 'Husband, dad, musician and tinkerer',
+    intro:
+      'Happily married, with three lovely children. Outside of work I enjoy family time and going outside, and there is always something to play, build or brew.',
+    hobbies: [
+      { icon: '🎸', title: 'Music', text: 'Guitar, a bit of bass, and the nose flute when nobody\'s looking.' },
+      { icon: '🪚', title: 'Woodworking', text: 'Making things from wood, including building my own guitars.' },
+      { icon: '💡', title: 'Tinkering', text: 'I love tinkering with technology, like a guitar with embedded motion-controlled light.' },
+      { icon: '🍺', title: 'Brewing', text: 'Brewing beer with my two brothers-in-law.' },
+      { icon: '🎭', title: 'Theatre', text: 'I often go to the theatre, mostly for comedy shows and stand-up.' },
+      { icon: '🌳', title: 'Outdoors', text: 'Getting outside with the family whenever we can.' },
+    ],
+  },
 };
 
 export default about;

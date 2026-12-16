@@ -43,17 +43,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
 
         <section class="intro">
           <div class="who">
-            <div class="avatar-box"><AboutAvatar :mode="mode" /></div>
+            <div class="avatar-box">
+              <div v-if="about.photos.work && about.photos.life" class="portrait">
+                <img :src="about.photos.work" alt="" :class="{ shown: mode === 'work' }" />
+                <img :src="about.photos.life" alt="" :class="{ shown: mode === 'life' }" />
+              </div>
+              <AboutAvatar v-else :mode="mode" />
+            </div>
             <div class="who-text">
               <h3>{{ about.name }}</h3>
               <p class="headline">{{ mode === 'work' ? about.headline : about.life.headline }}</p>
               <div class="switch" role="radiogroup" aria-label="Show">
                 <span class="knob" :class="mode" aria-hidden="true"></span>
                 <button type="button" role="radio" :aria-checked="mode === 'work'" @click="mode = 'work'">
-                  <span aria-hidden="true">👔</span> work
+                  work
                 </button>
                 <button type="button" role="radio" :aria-checked="mode === 'life'" @click="mode = 'life'">
-                  <span aria-hidden="true">🎸</span> life
+                  life
                 </button>
               </div>
             </div>
@@ -111,8 +117,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
             </section>
             <ul class="hobbies">
               <li v-for="h in about.life.hobbies" :key="h.title">
-                <span class="icon" aria-hidden="true">{{ h.icon }}</span>
-                <div>
+                <img v-if="h.image" :src="h.image" :alt="h.imageAlt ?? ''" loading="lazy" />
+                <div class="hobby-text">
                   <div class="title">{{ h.title }}</div>
                   <p>{{ h.text }}</p>
                 </div>
@@ -238,7 +244,7 @@ h2 {
 .switch button {
   position: relative;
   z-index: 1;
-  width: 84px;
+  width: 72px;
   padding: 6px 0;
   border: 0;
   border-radius: 999px;
@@ -264,19 +270,19 @@ h2 {
   top: 3px;
   bottom: 3px;
   left: 3px;
-  width: 84px;
+  width: 72px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 .knob.life {
-  transform: translateX(84px);
+  transform: translateX(72px);
 }
 
 .hobbies {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin: 8px 0 0;
   padding: 0;
@@ -284,16 +290,46 @@ h2 {
 }
 
 .hobbies li {
-  display: flex;
-  gap: 12px;
-  padding: 12px 14px;
+  overflow: hidden;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
 }
 
-.hobbies .icon {
-  font-size: 22px;
-  line-height: 1.2;
+.hobbies img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #000;
+}
+
+.hobby-text {
+  padding: 12px 14px;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: #000;
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.portrait img.shown {
+  opacity: 1;
+  transform: none;
 }
 
 .hobbies p {
@@ -406,6 +442,12 @@ h4 {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.5);
   outline: none;
+}
+
+@media (max-width: 720px) {
+  .hobbies {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 560px) {

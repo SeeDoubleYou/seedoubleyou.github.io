@@ -15,14 +15,18 @@ export interface Study {
 }
 
 export interface Hobby {
-  icon: string; // an emoji
   title: string;
   text: string;
+  image?: string; // a photo in public/about/, shown above the text
+  imageAlt?: string;
 }
 
 export interface About {
   name: string;
   headline: string;
+  // Portraits for the work/life switch, in public/about/. Until both are set,
+  // a drawn figure is shown instead.
+  photos: { work?: string; life?: string };
   intro: string[]; // one string per paragraph
   experience: Job[];
   education: Study[];
@@ -39,6 +43,7 @@ export interface About {
 const about: About = {
   name: 'Cees-Willem Hofstede',
   headline: 'Senior Software Development Manager & Agile Coach',
+  photos: {},
   intro: [
     'I help teams do great work by creating an environment where they can focus, collaborate, and improve. I have always been more of a generalist than a specialist, which allows me to adapt quickly and contribute wherever I am needed. I connect the dots between people, processes, and technology to keep things moving in the right direction.',
     'I believe in the power of flow. When people can truly focus and get into deep work, they grow, and great things happen. I create environments that allow for this by removing obstacles, guiding teams, and shaping ways of working that actually work. Scrum is a great foundation, but every team needs to make it their own. My goal is to help teams do just that and deliver great software in the process.',
@@ -111,12 +116,12 @@ const about: About = {
     intro:
       'Happily married, with three lovely children. Outside of work I enjoy family time and going outside, and there is always something to play, build or brew.',
     hobbies: [
-      { icon: '🎸', title: 'Music', text: 'Guitar, a bit of bass, and the nose flute when nobody\'s looking.' },
-      { icon: '🪚', title: 'Woodworking', text: 'Making things from wood, including building my own guitars.' },
-      { icon: '💡', title: 'Tinkering', text: 'I love tinkering with technology, like a guitar with embedded motion-controlled light.' },
-      { icon: '🍺', title: 'Brewing', text: 'Brewing beer with my two brothers-in-law.' },
-      { icon: '🎭', title: 'Theatre', text: 'I often go to the theatre, mostly for comedy shows and stand-up.' },
-      { icon: '🌳', title: 'Outdoors', text: 'Getting outside with the family whenever we can.' },
+      { title: 'Music', text: 'Guitar, a bit of bass, and the nose flute when nobody\'s looking.' },
+      { title: 'Woodworking', text: 'Making things from wood, including building my own guitars.' },
+      { title: 'Tinkering', text: 'I love tinkering with technology, like a guitar with embedded motion-controlled light.' },
+      { title: 'Brewing', text: 'Brewing beer with my two brothers-in-law.' },
+      { title: 'Theatre', text: 'I often go to the theatre, mostly for comedy shows and stand-up.' },
+      { title: 'Outdoors', text: 'Getting outside with the family whenever we can.' },
     ],
   },
 };

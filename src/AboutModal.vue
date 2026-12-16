@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onBeforeUnmount } from 'vue';
 import about from './about';
-import AboutAvatar from './AboutAvatar.vue';
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: [] }>();
@@ -42,13 +41,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
         </header>
 
         <section class="intro">
-          <div class="who">
-            <div class="avatar-box">
-              <div v-if="about.photos.work && about.photos.life" class="portrait">
+          <div class="who" :class="mode">
+            <div v-if="about.photos.work && about.photos.life" class="avatar-box">
+              <div class="portrait">
                 <img :src="about.photos.work" alt="" :class="{ shown: mode === 'work' }" />
                 <img :src="about.photos.life" alt="" :class="{ shown: mode === 'life' }" />
               </div>
-              <AboutAvatar v-else :mode="mode" />
             </div>
             <div class="who-text">
               <h3>{{ about.name }}</h3>
@@ -243,11 +241,19 @@ h2 {
   min-width: 0;
 }
 
+.who {
+  --acc: #3b4a6b;
+}
+
+.who.life {
+  --acc: #2f7a64;
+}
+
 .switch {
   position: relative;
   display: inline-flex;
-  padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
 }
@@ -259,8 +265,9 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  width: 92px;
-  padding: 6px 0;
+  width: 104px;
+  height: 38px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -270,6 +277,10 @@ h2 {
   color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
   transition: color 0.3s ease;
+}
+
+.switch button:hover {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .switch button[aria-checked='true'] {
@@ -286,13 +297,12 @@ h2 {
 }
 
 .switch button[aria-checked='true'] .icon {
-  animation: wiggle 0.6s ease;
+  animation: wiggle 0.7s ease;
 }
 
 @keyframes wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-14deg) scale(1.1); }
-  60% { transform: rotate(9deg) scale(1.1); }
+  30% { transform: rotate(-16deg) scale(1.12); }
+  65% { transform: rotate(10deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -307,17 +317,18 @@ h2 {
 
 .knob {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: 92px;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 104px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  background: var(--acc);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1), background 0.4s ease;
 }
 
 .knob.life {
-  transform: translateX(92px);
+  transform: translateX(104px);
 }
 
 .hobbies {
@@ -351,9 +362,10 @@ h2 {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 2px solid var(--acc);
   border-radius: 50%;
   background: #000;
+  transition: border-color 0.4s ease;
 }
 
 .portrait img {

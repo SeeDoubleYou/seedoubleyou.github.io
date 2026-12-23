@@ -42,7 +42,7 @@ const projects: Project[] = [
     tagline: 'LED strip holders to 3D print',
     role: 'My own project: idea and design.',
     intro:
-      'A generator for 3D printable LED strip holders. Pick your strip, a shape and a length, add a snap-on diffuser to soften the light, and download the parts for your printer. Everything runs in your browser. Corner pieces are still to come.',
+      'A generator for 3D printable LED strip holders. Pick your strip, a shape and a length, add a snap-on diffuser to soften the light, and download the parts for your printer. Everything runs in your browser.',
     image: '/projects/striptease.jpg',
     imageAlt: 'A 3D preview of an LED strip holder with its diffuser',
     link: '/striptease/',

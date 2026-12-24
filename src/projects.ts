@@ -30,7 +30,7 @@ const projects: Project[] = [
     tagline: 'Music quiz for kids',
     role: 'Software architect.',
     intro:
-      'A family weekend project: a music quiz with Dutch children\'s songs, for kids from 3 to 10 and their grown-ups. Guess the song and do the challenge of your colour. Play with printed cards or straight from your phone; all you need is Spotify.',
+      'A family weekend project: a music quiz with children\'s songs, made for Dutch kids from 3 to 10 and their grown-ups. Guess the song and do the challenge of your colour. Play with printed cards or straight from your phone; all you need is Spotify.',
     image: '/projects/kidster.jpg',
     imageAlt: 'The Kidster start screen',
     imagePosition: 'top',

@@ -3,11 +3,13 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 import swarmConfig from './swarm-config';
 import ProjectsModal from './ProjectsModal.vue';
 import ContactModal from './ContactModal.vue';
+import AboutModal from './AboutModal.vue';
 
 const stage = ref<HTMLElement>();
 let swarm: LedworkSwarmHandle | undefined;
 const projectsOpen = ref(false);
 const contactOpen = ref(false);
+const aboutOpen = ref(false);
 
 onMounted(() => {
   if (stage.value && window.LedworkSwarm) swarm = window.LedworkSwarm.mount(stage.value, swarmConfig);
@@ -19,11 +21,13 @@ onBeforeUnmount(() => swarm?.destroy());
   <div class="stage" ref="stage"></div>
   <div class="site-name">seedoubleyou.dev</div>
   <nav class="menu">
+    <button class="menu-button" type="button" @click="aboutOpen = true">about</button>
     <button class="menu-button" type="button" @click="projectsOpen = true">projects</button>
     <button class="menu-button" type="button" @click="contactOpen = true">contact</button>
   </nav>
   <ProjectsModal :open="projectsOpen" @close="projectsOpen = false" />
   <ContactModal :open="contactOpen" @close="contactOpen = false" />
+  <AboutModal :open="aboutOpen" @close="aboutOpen = false" />
   <a class="linkedin" href="https://www.linkedin.com/in/cees-willem-hofstede" target="_blank" rel="noopener" aria-label="LinkedIn">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <rect x="1.5" y="1.5" width="21" height="21" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />

@@ -11,7 +11,9 @@ The front page is a full-screen swarm of glowing ledworks.
   `public/ledwork/ledwork-swarm.min.js`. To update it, rebuild it in the
   ledworkviz project and copy the new file over this one.
 - **Projects:** the "projects" button opens a window listing the entries in
-  `src/projects.ts` (images in `public/projects/`). `/kidster/` and
+  `src/projects.ts` (images in `public/projects/`). Projects with
+  `pinned: true` come first, then the rest by `published` date, newest first.
+  `/kidster/` and
   `/striptease/` are served by their own repositories, not by this build.
 - **ledwork page:** `ledwork/index.html` and `ledwork/ledwork.css`, images in
   `public/ledwork/img/`, copied from the old ledwork.org. Every extra page

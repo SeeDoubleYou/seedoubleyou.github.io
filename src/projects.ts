@@ -1,7 +1,8 @@
 // Projects shown in the "projects" window on the front page.
 // Add a project by adding an entry; images live in public/projects/.
-// The order here doesn't matter: pinned projects are shown first, then the
-// rest, each by first publish date with the newest first.
+// Pinned projects are shown first, then the rest, each by first publish date
+// with the newest first. The order here only matters for projects published on
+// the same day: put the newest one first.
 
 export interface Project {
   name: string;
@@ -55,6 +56,18 @@ const projects: Project[] = [
     link: '/striptease/',
     linkLabel: 'Open Striptease',
     published: '2026-12-23',
+  },
+  {
+    name: 'Sleepytime',
+    tagline: 'Sleep timer for Google TV',
+    role: 'My own project: idea and design.',
+    intro:
+      'Press a button of your choice on the remote, pick a time or the end of the video, and the TV turns itself off. Try it on the project page; the code is on GitHub.',
+    image: '/projects/sleepytime.jpg',
+    imageAlt: 'The Sleepytime menu over a film scene with a lighthouse at sunset',
+    link: '/sleepytime/',
+    linkLabel: 'Try Sleepytime',
+    published: '2026-12-26',
   },
   {
     name: 'ReVoice',

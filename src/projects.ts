@@ -1,5 +1,7 @@
 // Projects shown in the "projects" window on the front page.
 // Add a project by adding an entry; images live in public/projects/.
+// The order here doesn't matter: pinned projects are shown first, then the
+// rest, each by first publish date with the newest first.
 
 export interface Project {
   name: string;
@@ -11,6 +13,8 @@ export interface Project {
   imagePosition?: string; // CSS object-position for the visual, default centre
   link: string;
   linkLabel: string;
+  published: string; // date it first went public, as YYYY-MM-DD
+  pinned?: boolean; // show before all projects that aren't pinned
 }
 
 const projects: Project[] = [
@@ -24,6 +28,8 @@ const projects: Project[] = [
     imageAlt: 'A cluster of glowing ledwork lights',
     link: '/ledwork/',
     linkLabel: 'Visit ledwork',
+    published: '2014-04-08', // SaloneSatellite, Milan
+    pinned: true,
   },
   {
     name: 'Kidster',
@@ -36,6 +42,7 @@ const projects: Project[] = [
     imagePosition: 'top',
     link: '/kidster/',
     linkLabel: 'Play Kidster',
+    published: '2026-12-12',
   },
   {
     name: 'Striptease',
@@ -47,6 +54,7 @@ const projects: Project[] = [
     imageAlt: 'A 3D preview of an LED strip holder with its diffuser',
     link: '/striptease/',
     linkLabel: 'Open Striptease',
+    published: '2026-12-23',
   },
   {
     name: 'ReVoice',
@@ -58,7 +66,11 @@ const projects: Project[] = [
     imageAlt: 'A girl and a captain in a boat on the back of a whale, calling "Land ahoy!" in English and in Dutch',
     link: '/revoice/',
     linkLabel: 'Hear ReVoice',
+    published: '2026-12-26',
   },
 ];
 
-export default projects;
+export default projects.sort(
+  (a, b) =>
+    Number(b.pinned ?? false) - Number(a.pinned ?? false) || b.published.localeCompare(a.published),
+);

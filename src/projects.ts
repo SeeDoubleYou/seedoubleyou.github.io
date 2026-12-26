@@ -48,6 +48,17 @@ const projects: Project[] = [
     link: '/striptease/',
     linkLabel: 'Open Striptease',
   },
+  {
+    name: 'ReVoice',
+    tagline: 'Dub videos into another language',
+    role: 'My own project: idea and design.',
+    intro:
+      'A tool that dubs videos, from short clips to full films, into another language, with voices based on the original ones. Drop in a film and pick a language, or run it from the command line or through an AI agent. Listen to a scene before and after on the project page; the code is on GitHub.',
+    image: '/projects/revoice.jpg',
+    imageAlt: 'A girl and a captain in a boat on the back of a whale, calling "Land ahoy!" in English and in Dutch',
+    link: '/revoice/',
+    linkLabel: 'Hear ReVoice',
+  },
 ];
 
 export default projects;

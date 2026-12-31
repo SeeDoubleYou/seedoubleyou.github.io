@@ -58,6 +58,18 @@ const projects: Project[] = [
     published: '2026-12-23',
   },
   {
+    name: 'Glimmerdelve',
+    tagline: 'Tunnel-digging arcade game',
+    role: 'My own project: idea and design.',
+    intro:
+      'Lemmings and Digger are the first two PC games I remember playing fondly. Digger\'s first level is still locked into my muscle memory, and to this day I enjoy the feel of the game. And the sound! Glimmerdelve is my homage to that classic, with some new elements of its own. You are Wick, a brass beetle with a lantern, digging for crystals in glowing caves and dropping geodes on the creatures that chase you. Play it in your browser; the code is on GitHub.',
+    image: '/projects/glimmerdelve.jpg',
+    imageAlt: 'Wick the beetle digging a lantern-lit tunnel between glowing crystals',
+    link: '/glimmerdelve/',
+    linkLabel: 'Play Glimmerdelve',
+    published: '2026-12-30',
+  },
+  {
     name: 'Sleepytime',
     tagline: 'Sleep timer for Google TV',
     role: 'My own project: idea and design.',

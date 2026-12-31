@@ -58,6 +58,18 @@ const projects: Project[] = [
     published: '2026-12-23',
   },
   {
+    name: 'Glimmerdelve',
+    tagline: 'Tunnel-digging arcade game',
+    role: 'My own project: idea and design.',
+    intro:
+      'A homage to the 1983 classic Digger, playable in your browser. You are Wick, a brass beetle with a lantern, gathering crystals in glowing caves and dropping geodes on the creatures that chase you, to music generated live as you play. The code is on GitHub.',
+    image: '/projects/glimmerdelve.jpg',
+    imageAlt: 'Wick the beetle digging a lantern-lit tunnel between glowing crystals',
+    link: '/glimmerdelve/',
+    linkLabel: 'Play Glimmerdelve',
+    published: '2026-12-30',
+  },
+  {
     name: 'Sleepytime',
     tagline: 'Sleep timer for Google TV',
     role: 'My own project: idea and design.',
